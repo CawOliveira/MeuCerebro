@@ -1,101 +1,124 @@
-# 🧠 Cérebro: segundo cérebro conectado às suas IAs
+# 🧠 Cérebro: a second brain your AIs can read and write
 
-Um lugar só para memórias, estudos, ideias, tarefas, pessoas, metas e hábitos. Você alimenta pelo app e **qualquer IA** (Claude, ChatGPT, agentes no WhatsApp…) lê e escreve por **MCP**.
+[![Built with Claude Code](https://img.shields.io/badge/Built%20with-Claude%20Code-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=nextdotjs)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20Auth-3ECF8E?logo=supabase&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-OAuth%202.1-6E56CF)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow)
+
+🇧🇷 [Leia em português](README.pt-BR.md)
+
+A personal knowledge and life-management system. You use it through a web app, and **any AI assistant** (Claude, ChatGPT, WhatsApp agents…) can save and read for you through the **Model Context Protocol (MCP)**. Notes, studies, tasks, people, goals and habits live in one place. Every AI you use shares the same memory about you.
 
 ```
-  Você (app web / celular)        Suas IAs (MCP + OAuth)
+  You (web app / phone)          Your AIs (MCP + OAuth 2.1)
             │                              │
             └──────────────┬───────────────┘
                            ▼
-              Next.js na Vercel  (/  e  /api/mcp)
+              Next.js on Vercel  (/  and  /api/mcp)
                            ▼
-              Supabase (Postgres + Auth + busca + histórico)
+              Supabase (Postgres + Auth + search + history)
 ```
 
-## O que tem
+## Features
 
-**Organização**
-- Captura rápida, editor markdown, busca e filtros, histórico de versões com restaurar
-- **Agenda**: tarefas (prazo, prioridade, pessoas) e eventos, com aniversários
-- **Pessoas**: ficha de cada um com gostos, combinados, aniversário e tudo que a cita
-- **Onde está**: "guardei a chave na gaveta" → "cadê a chave?"
-- **Resumo do dia** para o "bom dia" de qualquer IA
+**Organize**
+- Quick capture, markdown editor, search and filters, full version history with restore
+- **Agenda**: tasks (due date, priority, people) and events, with birthdays
+- **People**: one profile per person, with likes, agreements, birthday and everything that mentions them
+- **Where is it?**: "I left the key in the drawer" → "where's my key?"
+- **Daily briefing** for a "good morning" message from any AI
 
-**Aprender**
-- **Estudos**: cursos e livros com anotações, resumo, slides e prova gerados pela IA
-- **Praticar**: flashcards com repetição espaçada
-- Leitura de links, vídeos do YouTube e PDFs
+**Learn**
+- **Studies**: courses and books with notes. The AI generates summaries, slides and quizzes from them
+- **Practice**: flashcards with spaced repetition (Leitner system)
+- Reads web pages, YouTube transcripts and PDFs
 
 **Coach**
-- Metas com progresso, check-in diário de humor e energia, revisão semanal
-- **Hábitos**: bons, com sequência, e ruins, com gatilhos
-- Roda da vida, questionamento socrático, registro de pensamentos (TCC), vieses cognitivos, WOOP, PNL e anti-procrastinação
-- **Insights**: o sistema cruza os dados e aponta padrões, tarefas que você vive adiando, metas em risco e contradições
+- Goals with progress, a daily mood/energy check-in and a weekly review
+- **Habits**: good ones with streaks, bad ones with triggers
+- Guided techniques: wheel of life, Socratic questioning, CBT thought record, cognitive biases, WOOP, NLP and anti-procrastination
+- **Insights**: the system cross-references your data. It finds patterns (habits × mood × weekday), tasks you keep postponing, goals at risk and contradictions
 
-**Trabalho e conteúdo**
-- Modelos de propostas e respostas que funcionaram
-- Lições de negócio
-- Esteira de conteúdo: ideia → roteiro → gravado → publicado
-- **Mapa neural**: visualização animada de tudo conectado
+**Work and content**
+- Templates of proposals and replies that worked
+- Business lessons learned
+- Content pipeline: idea → script → recorded → published
+- **Neural map**: an animated graph of everything connected
 
-**Segurança**
-- Login com **Supabase Auth** (e-mail e senha ou link mágico) e lista de e-mails permitidos
-- As IAs conectam por **OAuth** (ou chave, para apps sem login)
-- O sistema **recusa senhas, tokens e cartões**. Tudo que fica aqui é lido pelas IAs conectadas
-- Itens privados ficam fora do mapa em modo apresentação
+**Security and privacy**
+- Login with **Supabase Auth** (email + password or magic link) and an email allowlist
+- AIs connect through **OAuth 2.1 + PKCE**, or a secret key for apps without OAuth
+- **Refuses to store passwords, tokens and card numbers**, because everything here is readable by the connected AIs
+- Private items stay hidden from the map in presentation mode
 
-## Colocar no ar (do zero)
+## How it was built
+
+This project was built with **[Claude Code](https://claude.com/claude-code)**, Anthropic's AI coding agent.
+
+- **My role:** product and design. I defined what the system should do, made the product decisions and tested every feature in real daily use. Examples of decisions: money stays in a separate finance app, AI-inferred facts need my approval, nothing is ever hard-deleted, the system refuses to store secrets, and insights are computed rather than guessed.
+- **Claude Code's role:** writing the code, the database migrations and the documentation, under my direction.
+
+The reasoning behind each technical choice is in **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**.
+
+## Deploy your own
 
 ### 1. Supabase
-1. Crie um projeto em [supabase.com](https://supabase.com).
-2. **SQL Editor**: rode, **em ordem**, todos os arquivos de `supabase/migrations/` (`0001` até o último).
-3. **Authentication → Users → Add user**: crie o seu usuário (e-mail e senha).
-4. **Authentication → Sign In / Providers**: desligue *Allow new users to sign up*. Só entra quem você criar.
-5. **Authentication → URL Configuration**: em *Site URL*, coloque a URL do app (ex.: `https://seu-app.vercel.app`) e adicione `https://seu-app.vercel.app/auth/callback` em *Redirect URLs*.
-6. **Project Settings → API Keys**: copie a *Project URL*, a chave **anon/publishable** e a **service_role** (secreta).
+1. Create a project at [supabase.com](https://supabase.com).
+2. In the **SQL Editor**, run every file in `supabase/migrations/` **in order** (`0001` → last).
+3. Go to **Authentication → Users → Add user** and create your user.
+4. Go to **Authentication → Sign In / Providers** and turn off *Allow new users to sign up*.
+5. Go to **Authentication → URL Configuration**:
+   - *Site URL*: your app URL
+   - *Redirect URLs*: add `https://your-app.vercel.app/auth/callback`
+6. Go to **Project Settings → API Keys** and copy the *Project URL*, the **anon/publishable** key and the **service_role** key.
 
 ### 2. Vercel
-1. **Add New → Project** e importe este repositório (faça um fork antes).
-2. Em **Environment Variables**, cadastre (veja `.env.example`):
+1. Import this repository (fork it first).
+2. Set the environment variables (see `.env.example`):
 
-| Variável | Valor |
+| Variable | Value |
 |---|---|
 | `SUPABASE_URL` | Project URL |
-| `SUPABASE_SERVICE_ROLE_KEY` | chave service_role (secreta) |
-| `SUPABASE_ANON_KEY` | chave anon/publishable (login) |
-| `ALLOWED_EMAILS` | seu e-mail (vários: separe por vírgula) |
-| `MCP_SECRET` | chave longa e aleatória para IAs sem OAuth |
-| `NOME_DONO` | seu nome |
-| `APP_FINANCAS` | *(opcional)* nome do seu app de finanças |
-| `OPENAI_API_KEY` | *(opcional)* liga a busca por significado |
+| `SUPABASE_SERVICE_ROLE_KEY` | service_role key (secret) |
+| `SUPABASE_ANON_KEY` | anon/publishable key (login) |
+| `ALLOWED_EMAILS` | your email (comma-separated for more) |
+| `MCP_SECRET` | long random key for AIs without OAuth |
+| `NOME_DONO` | your name (used in the AI instructions) |
+| `APP_FINANCAS` | *(optional)* name of your finance app |
+| `OPENAI_API_KEY` | *(optional)* enables semantic search |
 
-3. **Deploy**.
+3. Deploy.
 
-### 3. Conectar as IAs
-Abra o app e vá em **Conectar IA**. Lá estão a URL e os passos para Claude (conector), ChatGPT, Claude Code e apps com JSON ou stdio.
+### 3. Connect your AIs
+Open the app and go to **Conectar IA**. It shows the URL and the steps for Claude (connector), ChatGPT, Claude Code and JSON/stdio apps.
 
-## Rodar local
+## Run locally
 
 ```powershell
-copy .env.example .env.local   # e preencha
+copy .env.example .env.local   # then fill it in
 npm install
 npm run dev
 ```
 
-## Estrutura
+## Project structure
 
 ```
-supabase/migrations/   schema do banco (rode em ordem)
-src/lib/cerebro.ts     regras de negócio (usadas pelo app e pelo MCP)
-src/lib/coach.ts       metas, check-ins, incubadora de ideias
-src/lib/vida.ts        hábitos, pessoas, onde está, resumo do dia
-src/lib/insights.ts    inferências a partir dos dados
-src/lib/tecnicas.ts    roteiros das técnicas de coach
-src/lib/mcp/           ferramentas e instruções para as IAs
-src/lib/sessao.ts      login (Supabase Auth)
-src/proxy.ts           proteção das páginas
-src/app/               páginas do app
+supabase/migrations/   database schema (run in order)
+src/lib/cerebro.ts     core business rules (shared by the app and MCP)
+src/lib/coach.ts       goals, check-ins, idea incubator
+src/lib/vida.ts        habits, people, "where is it", daily briefing
+src/lib/insights.ts    inferences computed from your data
+src/lib/memorizacao.ts spaced repetition
+src/lib/tecnicas.ts    coaching technique scripts
+src/lib/mcp/           MCP tools and instructions sent to the AIs
+src/lib/oauth.ts       OAuth 2.1 server for the AIs
+src/lib/sessao.ts      web login (Supabase Auth)
+src/proxy.ts           page protection
+src/app/               pages and server actions
 ```
 
-## Stack
-Next.js 16 · React 19 · Tailwind 4 · Supabase (Postgres, Auth, pg_trgm, pgvector) · MCP (`mcp-handler`) · Vercel
+> The UI and the AI instructions are in Portuguese 🇧🇷.
+
+## License
+[MIT](LICENSE)
